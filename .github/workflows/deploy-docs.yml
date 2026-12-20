@@ -1,0 +1,42 @@
+# .github/workflows/deploy-docs.yml
+# 构建 Retype 文档 → 部署到 Cloudflare Pages
+
+name: Build & Deploy Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'doc/**'
+      - '.github/workflows/deploy-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.x'
+
+      - name: Install Retype CLI
+        run: dotnet tool install --global retypeapp
+
+      - name: Build
+        working-directory: doc
+        run: retype build
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          project-name: ${{ vars.CF_PAGES_PROJECT }}
+          directory: doc/.retype
+          branch: main
