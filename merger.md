@@ -11,7 +11,7 @@
 
 !!!success 正式域名
 合并器已上线：**https://stvmerger.pages.dev/**
-旧文档中的 `example.com` 占位链接已全部替换，替换记录见[更新日志](changelog.md)。
+旧文档中的 `https://stvmerger.pages.dev/` 占位链接已全部替换，替换记录见[更新日志](changelog.md)。
 !!!
 
 ## 入口
@@ -222,4 +222,4 @@ manifest 存在时用作核对索引（补全书名、总章数），不存在�
 
 ---
 
-返回：[开始之前](readme.md) ｜ [章节文件格式](file-format.md) ｜ [抓取器控制台](grabber.md)
+返回：[开始之前](index.md) ｜ [章节文件格式](file-format.md) ｜ [抓取器控制台](grabber.md)

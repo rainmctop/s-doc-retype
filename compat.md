@@ -127,4 +127,4 @@ window.__stvGrabber = {
 
 ---
 
-返回：[开始之前](readme.md) ｜ [抓取器控制台](grabber.md) ｜ [常见问题](faq.md)
+返回：[开始之前](index.md) ｜ [抓取器控制台](grabber.md) ｜ [常见问题](faq.md)

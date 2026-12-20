@@ -6,13 +6,13 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `readme.md` | 总览、两个脚本、生效范围、权限、下载链接 |
+| `index.md` | 总览、两个脚本、生效范围、权限、下载链接 |
 | `install-mobile.md` | 手机 Edge + Tampermonkey；X浏览器 旧方案与警告 |
 | `install-desktop.md` | 电脑 Chrome / Edge + Tampermonkey |
 | `usage.md` | 日常使用、更新、暂停卸载 |
 | `grabber.md` | 抓取器控制台完整操作参考 |
 | `file-format.md` | `stv-chapter/2` 与 `stv-manifest/2` 规范 |
-| `merger.md` | 合并器预留页（**含 example.com 占位**） |
+| `merger.md` | 合并器预留页（**含 https://stvmerger.pages.dev/ 占位**） |
 | `compat.md` | 双脚本协同、忙状态通道、存储键 |
 | `faq.md` | 常见问题 |
 | `changelog.md` | 版本历史 |
@@ -68,25 +68,25 @@ https://purge.jsdelivr.net/gh/yingxingsilver/asfaaw12123dasdaw131212@latest/stv-
 
 ## 占位域名替换清单
 
-合并器上线时，需要替换**全部** `example.com`。当前占位集中在 `merger.md`：
+合并器上线时，需要替换**全部** `https://stvmerger.pages.dev/`。当前占位集中在 `merger.md`：
 
 | 位置 | 占位 |
 | --- | --- |
-| 计划入口表 · 首页 | `https://example.com/` |
-| 计划入口表 · 在线合并 | `https://example.com/merger/` |
-| 计划入口表 · 使用说明 | `https://example.com/docs/` |
-| 计划入口表 · 状态检查 | `https://example.com/api/health` |
-| 计划入口表 · 反馈 | `https://example.com/feedback` |
-| 按钮 · 合并器首页 | `https://example.com/` |
-| 按钮 · 在线合并 | `https://example.com/merger/` |
+| 计划入口表 · 首页 | `https://stvmerger.pages.dev/` |
+| 计划入口表 · 在线合并 | `https://stvmerger.pages.dev/merger/` |
+| 计划入口表 · 使用说明 | `https://stvmerger.pages.dev/docs/` |
+| 计划入口表 · 状态检查 | `https://stvmerger.pages.dev/api/health` |
+| 计划入口表 · 反馈 | `https://stvmerger.pages.dev/feedback` |
+| 按钮 · 合并器首页 | `https://stvmerger.pages.dev/` |
+| 按钮 · 在线合并 | `https://stvmerger.pages.dev/merger/` |
 
 替换步骤：
 
-1. 全站搜索 `example.com`；
+1. 全站搜索 `https://stvmerger.pages.dev/`；
 2. 替换为真实域名；
 3. 删除 `merger.md` 顶部的「预留页面 / 开发中 / 链接均为占位」徽章与 `!!!danger` 声明；
 4. 把「状态与时间」表里的合并器状态改为已上线；
-5. 更新 `readme.md` 的 `[!badge variant="warning" text="合并器开发中"]`；
+5. 更新 `index.md` 的 `[!badge variant="warning" text="合并器开发中"]`；
 6. 在 `changelog.md` 增加上线条目。
 
 ## 文档同步清单
@@ -95,15 +95,15 @@ https://purge.jsdelivr.net/gh/yingxingsilver/asfaaw12123dasdaw131212@latest/stv-
 
 | 改动 | 需要同步的文档 |
 | --- | --- |
-| 版本号 | `readme.md`、`changelog.md`、`compat.md` 徽章 |
+| 版本号 | `index.md`、`changelog.md`、`compat.md` 徽章 |
 | 新增/删除设置项 | `grabber.md` 设置表、`faq.md` 相关条目 |
 | 默认值变化（延迟/等待/字数/重试） | `grabber.md` 设置表 |
 | 菜单命令增减 | `grabber.md` 菜单列表、`install-desktop.md` 验证清单 |
 | schema 字段变化 | `file-format.md`、`merger.md` 合并规则 |
 | 存储键变化 | `compat.md` 存储键表 |
 | 忙状态通道变化 | `compat.md` 通道表与优先级 |
-| `@match` 变化 | `readme.md` 生效范围表 |
-| `@grant` 变化 | `readme.md` 权限说明表 |
+| `@match` 变化 | `index.md` 生效范围表 |
+| `@grant` 变化 | `index.md` 权限说明表 |
 | 文件名变化 | 全部含安装链接的页面 |
 
 ## 写作约定
@@ -111,12 +111,12 @@ https://purge.jsdelivr.net/gh/yingxingsilver/asfaaw12123dasdaw131212@latest/stv-
 - 沿用 Retype 语法：`[!badge]`、`[!button]`、`[!file]`、`!!!info/warning/danger/secondary`、`+++ 标签页`、`==- 折叠块`（以 `===` 结束）。
 - 面向用户的页面**不写实现细节**，实现细节放 `compat.md` 与 `file-format.md`。
 - 涉及风险的操作（批量下载、强制刷新、清除任务）必须有 `!!!warning`。
-- 不承诺未实现的功能；未上线一律标注占位或开发中。
+- 不承诺未实现的功能；已上线一律标注占位或开发中。
 - 术语统一：**汉化器** / **抓取器** / **合并器**；不要混用「翻译器」「下载器」「爬虫」。
 
 ## 已知待办
 
-- [ ] 合并器实现与上线，替换 `example.com`
+- [ ] 合并器实现与上线，替换 `https://stvmerger.pages.dev/`
 - [ ] 补充 iOS Safari 用户脚本管理器安装指引
 - [ ] 抓取器增加「导出整本 TXT」的应急按钮（合并器上线前的过渡）
 - [ ] 目录越南语结构词表 `CAT_RULES` 继续扩充
@@ -124,4 +124,4 @@ https://purge.jsdelivr.net/gh/yingxingsilver/asfaaw12123dasdaw131212@latest/stv-
 
 ---
 
-返回：[开始之前](readme.md) ｜ [更新日志](changelog.md)
+返回：[开始之前](index.md) ｜ [更新日志](changelog.md)

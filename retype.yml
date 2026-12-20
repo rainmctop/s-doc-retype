@@ -28,7 +28,12 @@ links:
     icon: download                          # 修复：cloud-download -> download
     target: _blank
   - text: 合并器(预留)
-    link: https://example.com/
+    link: https://stvmerger.pages.dev/
+    icon: globe                             # 修复：mark-web -> globe
+    target: _blank
+
+  - text: 论坛
+    link: https://bbs.xiaoxiaoshuo8.com/
     icon: globe                             # 修复：mark-web -> globe
     target: _blank
 

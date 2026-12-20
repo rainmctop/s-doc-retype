@@ -89,8 +89,8 @@
 
 | 组件 | 状态 |
 | --- | --- |
-| 合并器 | 页面与契约已定，域名待定，入口预留在[合并器](merger.md)（`example.com` 占位） |
+| 合并器 | 页面与契约已定，域名待定，入口预留在[合并器](merger.md)（`https://stvmerger.pages.dev/` 占位） |
 
 ---
 
-返回：[开始之前](readme.md) ｜ [文档维护](maintain.md)
+返回：[开始之前](index.md) ｜ [文档维护](maintain.md)

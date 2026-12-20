@@ -6,7 +6,7 @@
 按顺序检查：
 
 1. 脚本是否已启用（Edge/Chrome 看 Tampermonkey 面板，X浏览器看 设置 → 用户脚本）；
-2. 当前网址是否在[生效范围](readme.md#生效范围)内；
+2. 当前网址是否在[生效范围](index.md#生效范围)内；
 3. 电脑端是否完成了「允许用户脚本」或开发者模式那一步，见[电脑安装](install-desktop.md)第 2 步；
 4. 刷新页面；
 5. 重新安装最新版脚本。
@@ -143,7 +143,7 @@ v7.4 起已清理。仍在的话同上，更新脚本。
 ## 文件与合并
 
 ==- 下载下来一堆 json，怎么变成一本书
-合并器正在开发，入口预留在[合并器](merger.md)（当前域名是 `example.com` 占位）。现在可以按[章节文件格式](file-format.md)里的规则自己拼：按文件名排序 → 读 `chapter.title` 与 `content.text` → 两个换行拼接。
+合并器正在开发，入口预留在[合并器](merger.md)（当前域名是 `https://stvmerger.pages.dev/` 占位）。现在可以按[章节文件格式](file-format.md)里的规则自己拼：按文件名排序 → 读 `chapter.title` 与 `content.text` → 两个换行拼接。
 ===
 
 ==- 一定要有 manifest 才能合并吗
@@ -157,7 +157,7 @@ v7.4 起已清理。仍在的话同上，更新脚本。
 ## 安全
 
 ==- 这些脚本安全吗
-汉化器 `@grant none`，不申请任何油猴特殊权限。抓取器申请了存储、下载、菜单与 `unsafeWindow`，用途见[权限说明](readme.md#权限说明)，**不连接任何第三方服务器**。两者都只匹配 sangtacviet 的几个域名。
+汉化器 `@grant none`，不申请任何油猴特殊权限。抓取器申请了存储、下载、菜单与 `unsafeWindow`，用途见[权限说明](index.md#权限说明)，**不连接任何第三方服务器**。两者都只匹配 sangtacviet 的几个域名。
 
 请始终从本指南给出的链接安装，不要安装来路不明的修改版。
 ===
@@ -168,4 +168,4 @@ v7.4 起已清理。仍在的话同上，更新脚本。
 
 ---
 
-返回：[开始之前](readme.md) ｜ [手机安装](install-mobile.md) ｜ [抓取器控制台](grabber.md) ｜ [文档维护](maintain.md)
+返回：[开始之前](index.md) ｜ [手机安装](install-mobile.md) ｜ [抓取器控制台](grabber.md) ｜ [文档维护](maintain.md)

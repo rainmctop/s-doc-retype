@@ -1,7 +1,7 @@
 # toc.yml — Retype 导航顺序（可选）
 
 - label: 开始之前
-  link: readme.md
+  link: index.md
   icon: home
 
 - label: 安装
