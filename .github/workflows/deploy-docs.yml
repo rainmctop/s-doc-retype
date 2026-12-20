@@ -27,13 +27,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Debug repository tree
-        run: |
-          pwd
-          ls -la
-          test -f retype.yml && echo "retype.yml found" || echo "retype.yml NOT found"
-          test -f readme.md && echo "readme.md found" || echo "readme.md NOT found"
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -58,4 +51,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy .retype --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main
+          command: pages deploy .retype --project-name=howtousestv --branch=main
