@@ -1,0 +1,50 @@
+# toc.yml — Retype 导航顺序（可选）
+
+- label: 开始之前
+  link: readme.md
+  icon: home
+
+- label: 安装
+  expanded: true
+  items:
+    - label: 手机（Edge + 篡改猴）
+      link: install-mobile.md
+      icon: device-mobile
+    - label: 电脑（Chrome / Edge）
+      link: install-desktop.md
+      icon: device-desktop
+
+- label: 使用
+  expanded: true
+  items:
+    - label: 日常使用与更新
+      link: usage.md
+      icon: play
+    - label: 抓取器控制台
+      link: grabber.md
+      icon: download
+    - label: 兼容模式
+      link: compat.md
+      icon: git-compare
+
+- label: 数据与合并
+  expanded: true
+  items:
+    - label: 章节文件格式
+      link: file-format.md
+      icon: file-code
+    - label: 合并器（预留）
+      link: merger.md
+      icon: package
+
+- label: 支持
+  items:
+    - label: 常见问题
+      link: faq.md
+      icon: question
+    - label: 更新日志
+      link: changelog.md
+      icon: history
+    - label: 文档维护
+      link: maintain.md
+      icon: tools

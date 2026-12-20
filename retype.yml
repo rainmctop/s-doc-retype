@@ -1,0 +1,47 @@
+# retype.yml — Retype 站点配置
+
+input: .
+output: .retype
+url: https://howtousestv.pages.dev/          # 占位：上线前替换为真实域名/路径
+
+branding:
+  title: STV 中文还原与抓取
+  logo: /static/logo.png                    # 可选：替换为实际 logo 路径
+  colors:
+    label: primary                          # 修复：使用预设颜色名（primary/success/danger等）
+
+meta:
+  title: STV 中文还原脚本使用指南
+  description: sangtacviet 中文原文还原 + 章节抓取下载文档。汉化器 v8.4、抓取器 v1.1.0，Edge/Tampermonkey 安装指引，免 manifest 合并契约。
+
+search:
+  hotkeys: ["/"]
+  placeholder: 搜索文档…
+
+links:
+  - text: GitHub
+    link: https://github.com/yingxingsilver/asfaaw12123dasdaw131212
+    icon: mark-github
+    target: _blank
+  - text: jsDelivr
+    link: https://cdn.jsdelivr.net/gh/yingxingsilver/asfaaw12123dasdaw131212@latest/stv.js
+    icon: download                          # 修复：cloud-download -> download
+    target: _blank
+  - text: 合并器(预留)
+    link: https://example.com/
+    icon: globe                             # 修复：mark-web -> globe
+    target: _blank
+
+footer:
+  copyright: "© {{ year }} STV Auto-Chinese & Grabber · 文档以 CC BY-NC-SA 4.0 共享"
+  links:
+    - text: 更新日志
+      link: changelog.md
+    - text: 文档维护
+      link: maintain.md
+
+generator:
+  recase: all
+
+markdown:
+  lineBreaks: false                         # 修复：去掉引号，使用布尔值
