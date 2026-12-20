@@ -5,7 +5,9 @@ on:
     branches:
       - main
     paths:
-      - 'doc/**'
+      - '**/*.md'
+      - 'retype.yml'
+      - 'toc.yml'
       - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
 
@@ -25,6 +27,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Debug repository tree
+        run: |
+          pwd
+          ls -la
+          test -f retype.yml && echo "retype.yml found" || echo "retype.yml NOT found"
+          test -f readme.md && echo "readme.md found" || echo "readme.md NOT found"
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -37,7 +46,6 @@ jobs:
         run: echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
       - name: Build Retype docs
-        working-directory: doc
         run: retype build
 
       - name: Setup Node.js
@@ -45,17 +53,9 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Create Cloudflare Pages project if not exists
-        uses: cloudflare/wrangler-action@v3
-        continue-on-error: true
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create ${{ vars.CF_PAGES_PROJECT }} --production-branch=main
-
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy doc/.retype --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main
+          command: pages deploy .retype --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=main
