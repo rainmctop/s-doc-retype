@@ -8,6 +8,7 @@ on:
       - '**/*.md'
       - 'retype.yml'
       - 'toc.yml'
+      - 'pwa/**'
       - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
 
@@ -45,6 +46,148 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: Create placeholder PWA icons
+        run: |
+          mkdir -p pwa
+          python3 - <<'PY'
+          import os, struct, zlib
+
+          def png(path, size, rgb):
+              raw = b''.join(b'\x00' + bytes(rgb) * size for _ in range(size))
+
+              def chunk(t, d):
+                  return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+
+              with open(path, 'wb') as f:
+                  f.write(b'\x89PNG\r\n\x1a\n')
+                  f.write(chunk(b'IHDR', struct.pack('>IIBBBBB', size, size, 8, 2, 0, 0, 0)))
+                  f.write(chunk(b'IDAT', zlib.compress(raw, 9)))
+                  f.write(chunk(b'IEND', b''))
+
+          for size in (192, 512):
+              path = f'pwa/icon-{size}.png'
+              if not os.path.exists(path):
+                  png(path, size, (0, 0, 0))
+          PY
+
+      - name: Create PWA manifest
+        run: |
+          mkdir -p pwa
+          cat > pwa/manifest.webmanifest <<'JSON'
+          {
+            "name": "HowToUseSTV",
+            "short_name": "HowToUseSTV",
+            "description": "Offline documentation",
+            "id": "/",
+            "start_url": "/",
+            "scope": "/",
+            "display": "standalone",
+            "background_color": "#ffffff",
+            "theme_color": "#000000",
+            "icons": [
+              {
+                "src": "/icon-192.png",
+                "sizes": "192x192",
+                "type": "image/png"
+              },
+              {
+                "src": "/icon-512.png",
+                "sizes": "512x512",
+                "type": "image/png"
+              }
+            ]
+          }
+          JSON
+
+      - name: Copy PWA assets
+        run: cp -r pwa/* .retype/
+
+      - name: Add Cloudflare Pages headers
+        run: |
+          cat > .retype/_headers <<'EOF'
+          /manifest.webmanifest
+            Content-Type: application/manifest+json
+            Cache-Control: public, max-age=0, must-revalidate
+
+          /sw.js
+            Content-Type: text/javascript
+            Cache-Control: public, max-age=0, must-revalidate
+          EOF
+
+      - name: Generate offline Service Worker
+        env:
+          CACHE_VERSION: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, json
+          from urllib.parse import quote
+
+          root = '.retype'
+          skip = {'sw.js', '_headers', '_redirects'}
+          assets = []
+
+          for dirpath, _, filenames in os.walk(root):
+              for filename in filenames:
+                  if filename in skip:
+                      continue
+                  rel = os.path.relpath(os.path.join(dirpath, filename), root).replace(os.sep, '/')
+                  assets.append('/' + quote(rel))
+
+          cache = os.environ.get('CACHE_VERSION', 'dev')
+
+          sw = """const CACHE = 'retype-pwa-%s';
+          const ASSETS = %s;
+
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open(CACHE).then(async (cache) => {
+                await Promise.allSettled(ASSETS.map((url) => cache.add(url)));
+                await self.skipWaiting();
+              })
+            );
+          });
+
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(
+              caches.keys()
+                .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+                .then(() => self.clients.claim())
+            );
+          });
+
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+
+            const url = new URL(event.request.url);
+            if (url.origin !== self.location.origin) return;
+
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                if (cached) return cached;
+
+                return fetch(event.request).then((response) => {
+                  if (response.ok) {
+                    const copy = response.clone();
+                    caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+                  }
+                  return response;
+                }).catch(() => {
+                  if (event.request.mode === 'navigate') return caches.match('/index.html');
+                  return new Response('Offline', { status: 503, statusText: 'Offline' });
+                });
+              })
+            );
+          });
+          """ % (cache, json.dumps(assets))
+
+          with open(os.path.join(root, 'sw.js'), 'w', encoding='utf-8') as f:
+              f.write(sw)
+          PY
+
+      - name: Inject PWA into HTML
+        run: |
+          find .retype -type f -name '*.html' -exec perl -pi -e 's@</head>@<link rel="manifest" href="/manifest.webmanifest"><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{scope:"/"})}</script></head>@i' {} +
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
